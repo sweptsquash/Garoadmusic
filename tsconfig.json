@@ -10,7 +10,12 @@
         "paths": {
             "@/*": ["./resources/js/*"]
         },
-        "types": ["vite/client", "node", "@inertiajs/vue3", "./resources/js/types"],
+        "types": [
+            "vite/client",
+            "node",
+            "@inertiajs/vue3",
+            "./resources/js/types"
+        ],
         "resolveJsonModule": true,
         "allowJs": true,
         "sourceMap": true,

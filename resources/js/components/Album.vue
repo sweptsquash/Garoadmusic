@@ -1,11 +1,17 @@
 <script lang="ts" setup>
-import type { Album } from '@/types'
+import type { Album } from '@/types';
+import { useIsWebpSupported } from '@/Composables/useIsWebpSupported';
 
-defineProps<{ album: Album }>()
+defineProps<{ album: Album }>();
 </script>
 
 <template>
-    <a :href="album.url" class="album" target="_blank" rel="noopener noreferrer">
+    <a
+        :href="album.url"
+        class="album"
+        target="_blank"
+        rel="noopener noreferrer"
+    >
         <div class="cover">
             <img
                 v-if="album.cover.original"

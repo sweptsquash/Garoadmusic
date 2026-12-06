@@ -1,6 +1,7 @@
 <script lang="ts" setup>
-import { usePage } from '@inertiajs/vue3'
-import socialBanner from '@/../images/GaroadSocial.png'
+import { usePage, Head } from '@inertiajs/vue3';
+import { computed } from 'vue';
+import socialBanner from '@/../images/GaroadSocial.png';
 
 const props = defineProps({
     title: {
@@ -45,21 +46,26 @@ const props = defineProps({
         type: String,
         default: undefined,
     },
-})
+});
 
-const url = computed(() => usePage().props.location)
+const url = computed(() => usePage().props.location);
 
 const pageTitle = computed(() =>
-    props.title ? `${props.title} - Michael "Garoad" Kelly` : 'Michael "Garoad" Kelly',
-)
+    props.title
+        ? `${props.title} - Michael "Garoad" Kelly`
+        : 'Michael "Garoad" Kelly',
+);
 </script>
 
 <template>
-    <InertiaHead :title="pageTitle">
+    <Head :title="pageTitle">
         <link rel="canonical" :content="url" />
         <meta name="description" :content="description" />
         <meta name="author" :content="author" />
-        <meta name="robots" :content="index ? 'index, follow' : 'noindex, nofollow'" />
+        <meta
+            name="robots"
+            :content="index ? 'index, follow' : 'noindex, nofollow'"
+        />
         <meta
             name="keywords"
             content="Michael Kelly, Garoad, Garoadmusic, Composer, Video Game Music, Video Game Composer, Va11 Hall-a, Yuppie Psycho, Bushiden, Anime, PS1, PS2, Cyberpunk"
@@ -79,5 +85,5 @@ const pageTitle = computed(() =>
         <meta name="twitter:description" :content="description" />
         <meta name="twitter:image" :content="thumbnail" />
         <meta name="twitter:card" content="summary_large_image" />
-    </InertiaHead>
+    </Head>
 </template>

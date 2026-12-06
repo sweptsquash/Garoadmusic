@@ -1,23 +1,33 @@
 <script lang="ts" setup>
-import { Disclosure, DisclosureButton, DisclosurePanel } from '@headlessui/vue'
-import { Bars3Icon, XMarkIcon } from '@heroicons/vue/24/outline'
-import { about, home, music } from '@/routes'
-import { index as contact } from '@/routes/contact'
-import { index as projects } from '@/routes/projects'
+import { Disclosure, DisclosureButton, DisclosurePanel } from '@headlessui/vue';
+import { Bars3Icon, XMarkIcon } from '@heroicons/vue/24/outline';
+import { about, home, music } from '@/routes';
+import { index as contact } from '@/routes/contact';
+import { index as projects } from '@/routes/projects';
+import { computed } from 'vue';
+import { usePage } from '@inertiajs/vue3';
 
-const page = usePage()
+const page = usePage();
 
 const navigationItems = computed(() => {
-    const routeName = String(page.props.route ?? '')
+    const routeName = String(page.props.route ?? '');
 
     return [
         { name: 'Home', href: home.url(), current: routeName === 'home' },
         { name: 'About Me', href: about.url(), current: routeName === 'about' },
-        { name: 'Projects', href: projects.url(), current: routeName.startsWith('projects.') },
+        {
+            name: 'Projects',
+            href: projects.url(),
+            current: routeName.startsWith('projects.'),
+        },
         { name: 'Music', href: music.url(), current: routeName === 'music' },
-        { name: 'Contact Me', href: contact.url(), current: routeName.startsWith('contact.') },
-    ]
-})
+        {
+            name: 'Contact Me',
+            href: contact.url(),
+            current: routeName.startsWith('contact.'),
+        },
+    ];
+});
 </script>
 
 <template>
@@ -26,13 +36,16 @@ const navigationItems = computed(() => {
             <div class="flex h-16 items-center justify-between">
                 <div class="flex flex-1 items-center">
                     <div class="flex-shrink-0">
-                        <InertiaLink :href="home.url()" class="logo text-bebas text-2xl">
+                        <Link
+                            :href="home.url()"
+                            class="logo text-bebas text-2xl"
+                        >
                             MK
-                        </InertiaLink>
+                        </Link>
                     </div>
                     <div class="mx-auto hidden sm:block">
                         <div class="flex space-x-4">
-                            <InertiaLink
+                            <Link
                                 v-for="item in navigationItems"
                                 :key="item.name"
                                 :href="item.href"
@@ -40,12 +53,13 @@ const navigationItems = computed(() => {
                                     'block rounded-md px-3 py-2 text-sm font-medium',
                                     {
                                         'bg-gray-900 text-white': item.current,
-                                        'hover:bg-gray-700 hover:text-white': !item.current,
+                                        'hover:bg-gray-700 hover:text-white':
+                                            !item.current,
                                     },
                                 ]"
                             >
                                 {{ item.name }}
-                            </InertiaLink>
+                            </Link>
                         </div>
                     </div>
                 </div>
@@ -56,8 +70,16 @@ const navigationItems = computed(() => {
                     >
                         <span class="absolute -inset-0.5" />
                         <span class="sr-only">Open main menu</span>
-                        <Bars3Icon v-if="!open" class="block h-6 w-6" aria-hidden="true" />
-                        <XMarkIcon v-else class="block h-6 w-6" aria-hidden="true" />
+                        <Bars3Icon
+                            v-if="!open"
+                            class="block h-6 w-6"
+                            aria-hidden="true"
+                        />
+                        <XMarkIcon
+                            v-else
+                            class="block h-6 w-6"
+                            aria-hidden="true"
+                        />
                     </DisclosureButton>
                 </div>
             </div>
@@ -65,7 +87,7 @@ const navigationItems = computed(() => {
 
         <DisclosurePanel class="sm:hidden">
             <div class="space-y-1 px-2 pt-2 pb-3">
-                <InertiaLink
+                <Link
                     v-for="item in navigationItems"
                     :key="item.name"
                     :href="item.href"
@@ -78,7 +100,7 @@ const navigationItems = computed(() => {
                     ]"
                 >
                     {{ item.name }}
-                </InertiaLink>
+                </Link>
             </div>
         </DisclosurePanel>
     </Disclosure>

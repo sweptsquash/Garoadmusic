@@ -1,22 +1,39 @@
 <script lang="ts" setup>
-import { Dialog, DialogPanel, TransitionChild, TransitionRoot } from '@headlessui/vue'
-import { isEmpty } from 'lodash'
-import type { Project } from '@/types'
+import {
+    Dialog,
+    DialogPanel,
+    TransitionChild,
+    TransitionRoot,
+} from '@headlessui/vue';
+import { isEmpty } from 'lodash';
+import type { Project as ProjectType } from '@/types';
+import { computed, ref } from 'vue';
+import AppHead from '@/components/AppHead.vue';
+import Album from '@/components/Album.vue';
+import Play from '@/components/Icons/Play.vue';
+import { useIsWebpSupported } from '@/Composables/useIsWebpSupported';
+import useDayJs from '@/Composables/useDayJs';
 
-const props = defineProps<{ project: Project }>()
+const props = defineProps<{ project: ProjectType }>();
 
-const isModalOpen = ref(false)
+const isModalOpen = ref(false);
 
 const hasEmbed = computed(() => {
     return (
-        (props.project.bandcamp_embed_url && !isEmpty(props.project.bandcamp_embed_url)) ||
-        (props.project.youtube_embed_url && !isEmpty(props.project.youtube_embed_url))
-    )
-})
+        (props.project.bandcamp_embed_url &&
+            !isEmpty(props.project.bandcamp_embed_url)) ||
+        (props.project.youtube_embed_url &&
+            !isEmpty(props.project.youtube_embed_url))
+    );
+});
 
 const embedUrl = computed(() => {
-    return props.project.bandcamp_embed_url || props.project.youtube_embed_url || ''
-})
+    return (
+        props.project.bandcamp_embed_url ||
+        props.project.youtube_embed_url ||
+        ''
+    );
+});
 </script>
 
 <template>
@@ -59,7 +76,9 @@ const embedUrl = computed(() => {
         </div>
 
         <div class="mt-4 flex flex-col gap-4 lg:flex-row">
-            <div class="relative w-full flex-grow space-y-4 rounded-md bg-neutral p-4 shadow-md">
+            <div
+                class="relative w-full flex-grow space-y-4 rounded-md bg-neutral p-4 shadow-md"
+            >
                 <h1 class="text-3xl">{{ project.name }}</h1>
                 <p>
                     <strong>Developer:</strong>
@@ -73,12 +92,16 @@ const embedUrl = computed(() => {
                     <strong>Release Date:</strong>
                     {{
                         project.release_date
-                            ? useDayJs(project.release_date).format('DD MMM, YYYY')
+                            ? useDayJs(project.release_date).format(
+                                  'DD MMM, YYYY',
+                              )
                             : 'TBA'
                     }}
                 </p>
                 <template v-if="project.links && project.links.length">
-                    <div class="flex w-full max-w-full flex-row flex-wrap gap-4">
+                    <div
+                        class="flex w-full max-w-full flex-row flex-wrap gap-4"
+                    >
                         <a
                             v-for="(link, index) in project.links"
                             :key="`link-${index}`"
@@ -102,7 +125,11 @@ const embedUrl = computed(() => {
                 class="relative block w-full flex-0"
             >
                 <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
-                    <Album v-for="(album, index) in project.albums" :key="index" :album="album" />
+                    <Album
+                        v-for="(album, index) in project.albums"
+                        :key="index"
+                        :album="album"
+                    />
                 </div>
             </div>
             <div v-if="hasEmbed">
@@ -114,7 +141,11 @@ const embedUrl = computed(() => {
             </div>
         </div>
 
-        <TransitionRoot v-if="project.youtube_embed_url" as="template" :show="isModalOpen">
+        <TransitionRoot
+            v-if="project.youtube_embed_url"
+            as="template"
+            :show="isModalOpen"
+        >
             <Dialog class="relative z-10" @close="isModalOpen = false">
                 <TransitionChild
                     as="template"
@@ -125,11 +156,15 @@ const embedUrl = computed(() => {
                     leave-from="opacity-100"
                     leave-to="opacity-0"
                 >
-                    <div class="bg-opacity-75 fixed inset-0 bg-gray-500 transition-opacity" />
+                    <div
+                        class="bg-opacity-75 fixed inset-0 bg-gray-500 transition-opacity"
+                    />
                 </TransitionChild>
 
                 <div class="fixed inset-0 z-10 w-screen overflow-y-auto">
-                    <div class="flex min-h-full items-center justify-center p-4 text-center sm:p-0">
+                    <div
+                        class="flex min-h-full items-center justify-center p-4 text-center sm:p-0"
+                    >
                         <TransitionChild
                             as="template"
                             enter="ease-out duration-300"

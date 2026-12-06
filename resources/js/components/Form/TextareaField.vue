@@ -1,15 +1,15 @@
 <script lang="ts" setup>
-import { ExclamationCircleIcon } from '@heroicons/vue/20/solid'
-import { computed } from 'vue'
+import { ExclamationCircleIcon } from '@heroicons/vue/20/solid';
+import { computed } from 'vue';
 
 const props = withDefaults(
     defineProps<{
-        id: string
-        name: string
-        rows?: number
-        placeholder?: string
-        error?: string
-        label?: string
+        id: string;
+        name: string;
+        rows?: number;
+        placeholder?: string;
+        error?: string;
+        label?: string;
     }>(),
     {
         rows: 6,
@@ -17,16 +17,20 @@ const props = withDefaults(
         error: undefined,
         label: undefined,
     },
-)
+);
 
-const model = defineModel<string>()
+const model = defineModel<string>();
 
-const hasError = computed(() => !!props.error)
+const hasError = computed(() => !!props.error);
 </script>
 
 <template>
     <div>
-        <label v-if="label" :for="id" class="block text-sm leading-6 font-medium">
+        <label
+            v-if="label"
+            :for="id"
+            class="block text-sm leading-6 font-medium"
+        >
             {{ label }}
         </label>
         <div class="relative mt-2 rounded-md shadow-sm">
@@ -40,7 +44,8 @@ const hasError = computed(() => !!props.error)
                     {
                         'pr-10 text-red-900 ring-red-300 placeholder:text-red-300 focus:ring-red-500':
                             hasError,
-                        'ring-gray-500 placeholder:text-gray-400 focus:ring-indigo-600': !hasError,
+                        'ring-gray-500 placeholder:text-gray-400 focus:ring-indigo-600':
+                            !hasError,
                     },
                 ]"
                 :placeholder
@@ -51,9 +56,18 @@ const hasError = computed(() => !!props.error)
                 v-if="hasError"
                 class="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-3"
             >
-                <ExclamationCircleIcon class="h-5 w-5 text-red-500" aria-hidden="true" />
+                <ExclamationCircleIcon
+                    class="h-5 w-5 text-red-500"
+                    aria-hidden="true"
+                />
             </div>
         </div>
-        <p v-if="hasError" :id="`${id}-error`" class="mt-2 text-sm text-red-600">{{ error }}</p>
+        <p
+            v-if="hasError"
+            :id="`${id}-error`"
+            class="mt-2 text-sm text-red-600"
+        >
+            {{ error }}
+        </p>
     </div>
 </template>

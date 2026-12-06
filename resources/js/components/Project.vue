@@ -1,12 +1,13 @@
 <script lang="ts" setup>
-import type { Project } from '@/types'
-import { show } from '@/routes/projects'
+import type { Project } from '@/types';
+import { show } from '@/routes/projects';
+import { useIsWebpSupported } from '@/Composables/useIsWebpSupported';
 
-defineProps<{ project: Project }>()
+defineProps<{ project: Project }>();
 </script>
 
 <template>
-    <InertiaLink :href="show.url(project.slug)" class="project" :title="project.name">
+    <Link :href="show.url(project.slug)" class="project" :title="project.name">
         <div
             class="background"
             :style="
@@ -30,5 +31,5 @@ defineProps<{ project: Project }>()
             <blockquote>{{ project.quote }}</blockquote>
             <span class="mt-1 text-gray-400">{{ project.quote_author }}</span>
         </div>
-    </InertiaLink>
+    </Link>
 </template>

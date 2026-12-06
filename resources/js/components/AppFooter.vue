@@ -1,11 +1,12 @@
 <script lang="ts" setup>
-import Bandcamp from '@/components/Icons/Bandcamp.vue'
-import Facebook from '@/components/Icons/Facebook.vue'
-import Spotify from '@/components/Icons/Spotify.vue'
-import X from '@/components/Icons/X.vue'
-import Youtube from '@/components/Icons/Youtube.vue'
+import Bandcamp from '@/components/Icons/Bandcamp.vue';
+import Facebook from '@/components/Icons/Facebook.vue';
+import Spotify from '@/components/Icons/Spotify.vue';
+import X from '@/components/Icons/X.vue';
+import Youtube from '@/components/Icons/Youtube.vue';
+import { ref } from 'vue';
 
-const copyrightYear = ref(new Date().getFullYear())
+const copyrightYear = ref(new Date().getFullYear());
 
 const navigation = [
     {
@@ -33,7 +34,7 @@ const navigation = [
         href: 'https://www.facebook.com/garoadmusic/',
         icon: Facebook,
     },
-]
+];
 </script>
 
 <template>
@@ -51,12 +52,17 @@ const navigation = [
                     class="fill-gray-400 hover:fill-gray-500 dark:fill-gray-300 dark:hover:fill-white"
                 >
                     <span class="sr-only">{{ item.name }}</span>
-                    <component :is="item.icon" class="h-6 w-6" aria-hidden="true" />
+                    <component
+                        :is="item.icon"
+                        class="h-6 w-6"
+                        aria-hidden="true"
+                    />
                 </a>
             </div>
             <div class="mt-8 md:order-1 md:mt-0">
                 <p class="text-center text-xs leading-5">
-                    &copy; {{ copyrightYear }} Michael "Garoad" Kelly. All rights reserved.
+                    &copy; {{ copyrightYear }} Michael "Garoad" Kelly. All
+                    rights reserved.
                 </p>
             </div>
         </div>

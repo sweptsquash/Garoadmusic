@@ -1,10 +1,11 @@
-import '../css/app.css'
-import type { DefineComponent } from 'vue'
-import { createInertiaApp } from '@inertiajs/vue3'
-import { createApp, createSSRApp, h } from 'vue'
-import Layout from '@/layouts/default.vue'
+import { createInertiaApp } from '@inertiajs/vue3';
+import { createSSRApp, DefineComponent, h } from 'vue';
 
-const appName = import.meta.env.VITE_APP_NAME || 'Michael "Garoad" Kelly'
+import Layout from '@/layouts/default.vue';
+
+import '../css/app.css';
+
+const appName = import.meta.env.VITE_APP_NAME || 'Michael "Garoad" Kelly';
 
 await createInertiaApp({
     progress: {
@@ -17,14 +18,19 @@ await createInertiaApp({
     title: (title) => (title ? `${title} | ${appName}` : appName),
     layout: () => Layout,
     resolve: (name) => {
-        const pages = import.meta.glob<DefineComponent>('./pages/**/*.vue')
-        return pages[`./pages/${name}.vue`]()
+        const pages = import.meta.glob<DefineComponent>('./pages/**/*.vue');
+        return pages[`./pages/${name}.vue`]();
     },
     setup({ el, App, props, plugin }) {
-        const createVueApp = el.hasAttribute('data-server-rendered') ? createSSRApp : createApp
-
-        createVueApp({ render: () => h(App, props) })
+        return createSSRApp({ render: () => h(App, props) })
             .use(plugin)
-            .mount(el)
+            .directive('focus', {
+                mounted: (el: HTMLElement, shouldFocus) => {
+                    if (shouldFocus.value !== false) {
+                        el.focus();
+                    }
+                },
+            })
+            .mount(el);
     },
-})
+});
