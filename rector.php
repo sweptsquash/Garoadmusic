@@ -26,8 +26,9 @@ return RectorConfig::configure()
         typeDeclarations: true,
         privatization: true,
         carbon: true,
-    )->withSets([
-        LaravelSetList::LARAVEL_130,
+    )
+    ->withComposerBased(laravel: true, pest: true)
+    ->withSets([
         LaravelSetList::LARAVEL_CODE_QUALITY,
         LaravelSetList::LARAVEL_IF_HELPERS,
         LaravelSetList::LARAVEL_ARRAY_STR_FUNCTION_TO_STATIC_CALL,

@@ -79,12 +79,6 @@ class Project extends Model implements HasMedia
     use HasSlug;
     use InteractsWithMedia;
 
-    protected $casts = [
-        'release_date' => 'datetime',
-        'links' => 'array',
-        'show_logo' => 'boolean',
-    ];
-
     /**
      * Get the options for generating the slug.
      */
@@ -117,5 +111,14 @@ class Project extends Model implements HasMedia
     public function albums(): HasMany
     {
         return $this->hasMany(Album::class);
+    }
+
+    protected function casts(): array
+    {
+        return [
+            'release_date' => 'datetime',
+            'links' => 'array',
+            'show_logo' => 'boolean',
+        ];
     }
 }
