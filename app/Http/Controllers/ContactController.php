@@ -16,8 +16,17 @@ class ContactController extends Controller
 
     public function store(ContactStoreRequest $request): RedirectResponse
     {
-        Message::query()->create($request->validated());
+        if ($request->filled('website')) {
+            return to_route('contact.index')->with('success', 'Message sent successfully.');
+        }
 
-        return back()->with('success', 'Message sent successfully.');
+        Message::query()->create($request->safe()->only([
+            'name',
+            'email',
+            'subject',
+            'message',
+        ]));
+
+        return to_route('contact.index')->with('success', 'Message sent successfully.');
     }
 }

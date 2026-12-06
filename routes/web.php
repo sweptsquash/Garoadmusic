@@ -20,5 +20,5 @@ Route::prefix('projects')->name('projects.')->controller(ProjectController::clas
 
 Route::prefix('contact')->name('contact.')->controller(ContactController::class)->group(function () {
     Route::get('/', 'index')->name('index');
-    Route::post('/', 'store')->name('store');
+    Route::post('/', 'store')->middleware('throttle:contact')->name('store');
 });

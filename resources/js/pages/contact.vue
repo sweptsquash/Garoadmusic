@@ -12,6 +12,7 @@ const form = useForm({
     email: '',
     subject: '',
     message: '',
+    website: '',
 });
 
 const isProcessing = ref(false);
@@ -107,6 +108,20 @@ function submitForm() {
                         :error="form.errors.message"
                         required
                     />
+                    <div
+                        class="fixed top-0 -left-[10000px] h-px w-px overflow-hidden"
+                        aria-hidden="true"
+                    >
+                        <label for="website">Website</label>
+                        <input
+                            id="website"
+                            v-model="form.website"
+                            name="website"
+                            type="text"
+                            tabindex="-1"
+                            autocomplete="off"
+                        />
+                    </div>
                     <button
                         :disabled="isProcessing"
                         type="button"

@@ -6,7 +6,7 @@ export type Asset = {
 export type Album = {
     id: number;
     name: string;
-    url: string;
+    url: string | null;
     cover: Asset;
     project?: Project;
 };
@@ -59,7 +59,6 @@ export type PageMeta = {
 export type AppPageProps<
     T extends Record<string, unknown> = Record<string, unknown>,
 > = T & {
-    env: string;
     location: string;
     route: string | null;
     isWebpSupported: boolean;

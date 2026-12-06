@@ -41,6 +41,5 @@ use Illuminate\Support\Carbon;
     'email',
     'subject',
     'message',
-    'ip_address',
 ])]
 class Message extends Model {}

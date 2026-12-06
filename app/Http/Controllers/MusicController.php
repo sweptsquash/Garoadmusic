@@ -10,7 +10,7 @@ class MusicController extends Controller
 {
     public function __invoke(): Response
     {
-        $album = Album::with('media')->orderByDesc('id')->paginate(12);
+        $album = Album::with('media')->orderByDesc('id')->paginate(perPage: 12, page: $this->page());
 
         return inertia('music', [
             'albums' => AlbumResource::collection($album),

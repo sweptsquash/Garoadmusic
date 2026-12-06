@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Http\Resources;
 
 use App\Models\Album;
+use App\Support\SafePublicContent;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 use Spatie\MediaLibrary\MediaCollections\Models\Media;
@@ -17,7 +18,7 @@ class AlbumResource extends JsonResource
         return [
             'id' => $this->id,
             'name' => $this->name,
-            'url' => $this->url,
+            'url' => SafePublicContent::httpUrl($this->url),
             'cover' => $this->getImages($this->getFirstMedia('cover')),
             'project' => ProjectResource::make($this->whenLoaded('project')),
         ];

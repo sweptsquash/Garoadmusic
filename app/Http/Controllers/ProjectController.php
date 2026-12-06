@@ -10,7 +10,7 @@ class ProjectController extends Controller
 {
     public function index(): Response
     {
-        $projects = Project::with('media')->orderByDesc('id')->paginate(6);
+        $projects = Project::with('media')->orderByDesc('id')->paginate(perPage: 6, page: $this->page());
 
         return inertia('projects/index', [
             'projects' => ProjectResource::collection($projects),
