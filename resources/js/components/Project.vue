@@ -2,6 +2,7 @@
 import type { Project } from '@/types';
 import { show } from '@/routes/projects';
 import { useIsWebpSupported } from '@/Composables/useIsWebpSupported';
+import { Link } from '@inertiajs/vue3';
 
 defineProps<{ project: Project }>();
 </script>
